@@ -24,8 +24,8 @@ adb install -r app/build/outputs/apk/debug/xr-camera-*-debug.apk
 To publish a version, set `appVersion` in `app/build.gradle.kts`, commit, and push a tag:
 
 ```bash
-git tag v0.1.0
-git push origin v0.1.0
+git tag v0.1.1
+git push origin v0.1.1
 ```
 
 The tag's run then makes a GitHub Release with the APK (`xr-camera-<version>-<build>-release.apk`, and the same file as `xr-camera-release.apk`) and marks it **Latest**.

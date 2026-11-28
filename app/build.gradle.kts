@@ -17,7 +17,7 @@ val buildNumber = providers.gradleProperty("buildNumber").orNull?.toInt()
 // The commit it was built from, "+" when the working tree had changes.
 val buildRev = (git("rev-parse", "--short", "HEAD") ?: "unknown") +
     (if (git("status", "--porcelain") != null) "+" else "")
-val appVersion = "0.1.0"
+val appVersion = "0.1.1"
 
 // app/build/outputs/apk/<type>/xr-camera-<version>-<build>-<type>.apk
 base.archivesName = "xr-camera-$appVersion-$buildNumber"
