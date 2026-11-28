@@ -1,0 +1,15 @@
+# Versions of the app's plugins and libraries, in one place.
+[versions]
+agp = "9.5.1"
+# AGP compiles Kotlin itself; this pins the Kotlin it uses (and kotlin-test's version).
+kotlin = "2.3.21"
+
+[libraries]
+# The WebSocket server (MIT). OkHttp is a client only.
+java-websocket = { module = "org.java-websocket:Java-WebSocket", version = "1.6.0" }
+# tests only
+junit = { module = "junit:junit", version = "4.13.2" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }

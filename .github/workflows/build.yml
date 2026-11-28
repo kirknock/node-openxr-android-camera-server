@@ -1,0 +1,67 @@
+# Builds and tests the release APK on every push and pull request (kept as an Actions artifact for 30 days).
+# A v* tag also publishes it as a GitHub Release marked Latest, kept until deleted.
+name: Build
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the build number is the commit count of HEAD
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21" # gradle/gradle-daemon-jvm.properties
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      # The runner's Android SDK (ANDROID_HOME) may lack the compileSdk platform.
+      - name: Android platform
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.0" > /dev/null
+
+      - name: Build and test
+        run: ./gradlew assembleRelease testDebugUnitTest
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: xr-camera-release
+          path: app/build/outputs/apk/release/xr-camera-*-release.apk
+          retention-days: 30
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: xr-camera-release
+
+      # The APK under its own name, and as xr-camera-release.apk for /releases/latest/download/xr-camera-release.apk.
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          apk=$(ls xr-camera-*-release.apk)
+          build=$(echo "$apk" | sed -E 's/^xr-camera-.*-([0-9]+)-release\.apk$/\1/')
+          cp "$apk" xr-camera-release.apk
+          gh release create "$GITHUB_REF_NAME" "$apk" xr-camera-release.apk \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "$GITHUB_REF_NAME (build $build)" \
+            --generate-notes \
+            --latest

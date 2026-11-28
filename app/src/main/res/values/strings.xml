@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">XR Camera</string>
+    <string name="start">Start server</string>
+    <string name="stop">Stop server</string>
+    <string name="settings">Settings</string>
+    <string name="name">Name</string>
+    <string name="name_hint">Sent to the OpenXR app in the capabilities, to tell phones apart. Empty: the phone\'s device name.</string>
+    <string name="name_too_long">Too long (maximum: %1$d)</string>
+    <string name="shared_key">Shared key (give the same one to the OpenXR app: --camera-key)</string>
+    <string name="generate">Generate</string>
+    <string name="copy">Copy</string>
+    <string name="copied">Key copied</string>
+    <string name="port">Port</string>
+    <string name="host">Host (listen on)</string>
+    <string name="host_all">All interfaces</string>
+    <string name="host_missing">%1$s (no address now)</string>
+    <string name="host_hint">One interface keeps the server off the others (mobile data, hotspot). The address follows the interface if it changes. Loopback (lo) is for adb forward.</string>
+    <string name="camera">Camera</string>
+    <string name="save">Save</string>
+    <string name="video">Video (camera)</string>
+    <string name="video_hint">The OpenXR app can ask for the camera\'s video. Off: the camera is never used.</string>
+    <string name="audio">Audio (microphone)</string>
+    <string name="external_mics">Audio (Bluetooth/USB microphones)</string>
+    <string name="external_mics_hint">The OpenXR app can also record from a connected Bluetooth, USB or wired headset instead of the phone\'s microphone. Bluetooth is recorded as a call: music on the headset pauses and the sound is call quality. Off: only the phone\'s microphone. Needs Audio on.</string>
+    <string name="audio_hint">The OpenXR app can turn on voice streaming: only while someone speaks, as PCM or Opus. Off: the microphone is never used.</string>
+    <string name="show_capabilities">Show capabilities</string>
+    <string name="capabilities_hint">The OpenXR app chooses the stream (size, frame rate, bitrate, profile, rotation, and audio) from these capabilities of the selected camera, sent exactly as shown.</string>
+    <string name="capabilities_title">Capabilities</string>
+    <string name="capabilities_copied">Capabilities copied</string>
+    <string name="close">Close</string>
+    <string name="background_title">Running in the background</string>
+    <string name="background_hint">The server keeps running with the screen off or another app open, as long as these allow it. Changes made here take effect at once.</string>
+    <string name="check_ok">✓ %1$s</string>
+    <string name="check_problem">✗ %1$s</string>
+    <string name="check_unknown">\? %1$s</string>
+    <string name="key_too_short">At least %1$d characters</string>
+    <string name="bad_port">A port from 1024 to 65535</string>
+    <string name="build">Build %1$d (version %2$s, commit %3$s)</string>
+    <string name="no_modes">No camera here can stream with this phone\'s H.264 encoder.</string>
+    <plurals name="background_problems">
+        <item quantity="one">Background: %1$d setting to fix in Settings</item>
+        <item quantity="other">Background: %1$d settings to fix in Settings</item>
+    </plurals>
+</resources>
